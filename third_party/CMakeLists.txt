@@ -4,6 +4,8 @@
 foreach(property COMPILE_OPTIONS COMPILE_DEFINITIONS INCLUDE_DIRECTORIES)
     set_property(DIRECTORY PROPERTY ${property} "")
 endforeach()
+# Its messages name their source files: from the root of the tree on, not with the folders of a computer.
+add_compile_options(-ffile-prefix-map=${CMAKE_SOURCE_DIR}/=)
 set(CMAKE_CXX_EXTENSIONS ON)
 set(BUILD_SHARED_LIBS OFF)
 set(LLAMA_BUILD_COMMON OFF)
