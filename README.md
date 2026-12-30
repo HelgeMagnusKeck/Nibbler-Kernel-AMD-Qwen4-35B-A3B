@@ -22,6 +22,80 @@ This kernel lets the Nibbler server (the repository Nibbler) run Qwen4-35B-A3B o
 GGUF file; llama.cpp computes it through Vulkan, and everything around that is the kernel's own: the chat format, drafts,
 the cache of conversations, sampling, and a plan of the memory that keeps the card from overflowing.
 
+## Features
+
+**Fast**
+
+- **Drafts** from the model's own draft layer, from the conversation and from the client's `prediction`. They make writing a
+  little faster for prose, 1.6 times for code and 3 times where a file is returned with changes.
+- **A cache for conversations.** A request reads only what is new. A conversation that has to make room for another moves to
+  the system's memory and comes back from there.
+- **Up to 8 requests at once.**
+- **A plan of the memory.** The kernel takes what is free on the card, less a reserve for the desktop, and never starts
+  something that does not fit: a card that overflows reads seven times as slowly.
+
+**Made for coding agents**
+
+- **A context as large as the card allows:** about 225,000 tokens with the 2-bit version on 16 GB, 126,000 with the 3-bit
+  version. By itself the kernel goes up to 262,144, on request to 1,048,576.
+- **Thinking levels** off, low, high and xhigh.
+- **Tool calls,** replies held to a grammar or a JSON schema, and the probabilities of tokens.
+- **Pictures,** read by the card or by the processor. No videos.
+
+It keeps no conversations on the disk and no record of the experts' routes. The server adds the rest: the OpenAI and
+Anthropic APIs, the dashboard and the installer.
+
+## Speed
+
+Tokens per second on a Radeon RX 6900 XT with the 2-bit version of the model. llama.cpp is its own server, llama-server,
+with the same file and drafts from the same draft layer.
+
+```
+Reading a prompt of 6.7K tokens     (█ = 40 tok/s)
+  llama.cpp  █████████████████████████████████ 1,332
+  Nibbler    ██████████████████████████████████ 1,348
+
+Reading a prompt of 27K tokens     (█ = 40 tok/s)
+  llama.cpp  ███████████████████████████ 1,087
+  Nibbler    ██████████████████████████ 1,050
+
+Writing new code     (█ = 5 tok/s)
+  llama.cpp  █████████████████████████ 125
+  Nibbler    █████████████████████████████ 144
+
+Returning a file with a small change     (█ = 10 tok/s)
+  llama.cpp  ████████████████ 162
+  Nibbler    ███████████████████████████ 268
+
+Writing prose     (█ = 5 tok/s)
+  llama.cpp  ███████████████████ 93
+  Nibbler    ████████████████████ 99
+```
+
+- **Writing is 6 to 65 % faster than with llama-server,** most where a file comes back with changes. Reading is about the
+  same: both use llama.cpp's own code for it.
+- **A long prompt takes its time:** one of 112,000 tokens is read at 667 tokens per second.
+- **The 3-bit version,** the one that is downloaded, is about a tenth slower.
+
+[BENCHMARKS.md](BENCHMARKS.md) has every test, the settings and the other versions of the model.
+
+## Quality
+
+To fit a card with 16 GB the model is used in 2 or 3 bits, less than the 4 bits of the kernel for NVIDIA. How good the
+replies are depends first of all on the file you choose: the fewer bits, the further it is from the original model.
+
+**We have not measured how far these versions are from Qwen's original.** What we know about the kernel:
+
+- **It uses the model's file as it is.** No layer is stored in fewer bits than the file has.
+- **The conversations are kept in 4 bits,** so that long ones fit. `--kv q8` and `--kv f16` keep them more exactly, with room
+  for about half and a quarter as many tokens.
+- **Drafts do not change what the model writes.** Without a temperature the reply is the same, token for token, however many
+  drafts there are. Only with both kinds switched off (`--draft 0 --copy 0`) two nearly equal words can change places.
+- **A conversation that comes back from the cache is exact:** the same part, read again from there, gives the same bits.
+- **Long prompts are really read.** In prompts of 3,300 to 212,000 tokens two facts were hidden, and every reply named both.
+- **For the closest replies take the version with the most bits your card can hold:** on 16 GB the 3-bit version. The 4-bit
+  version runs there only at a quarter of the speed.
+
 ## Build
 
 The kernel is built in a work tree of the server, from a clone in `kernels/qwen4_amd`. It needs GCC 14 or newer, CMake,
@@ -53,25 +127,6 @@ Pictures need the encoder `mmproj-F16.gguf` (0.9 GB, from `unsloth/Qwen4-35B-A3B
 one above it. Without it the kernel takes text only.
 
 `nibbler --model <folder> --plan` says what a start would take on this computer; `nibbler --help` lists the options.
-
-## What it can do
-
-Chat with the thinking levels off, low, high and xhigh; tool calls; grammars and JSON schemas; probabilities; pictures;
-up to 262,144 tokens of context by itself and 1,048,576 on request; up to 8 requests at once.
-
-- **Drafts** from the model's own draft layer, from the conversation and from the client's `prediction` make writing
-  faster: a little for prose, 1.6 times for code, 3 times where a file is returned with changes. They change nothing
-  else: at temperature 0 the reply is the same, token for token, whatever the settings for drafts are.
- 
-- **Conversations go on where they stopped.** A request reads only what is new. A conversation that has to make room for
-  another moves to the system's memory and comes back from there.
-- **The context is as large as the card allows.** Without `--context` the kernel takes what is free, less a reserve for
-  the desktop.
-
-It has no videos, no saved conversations on the disk and no record of the experts' routes.
-
-It writes new code at 144 tokens per second, returns a changed file at 268 to 300, and reads a prompt of 7,000 tokens at
-1,350 and one of 112,000 at 670, on an RX 6900 XT with the 2-bit version: [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Read on
 
