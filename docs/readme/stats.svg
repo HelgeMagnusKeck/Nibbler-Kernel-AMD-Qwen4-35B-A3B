@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" viewBox="0 0 1120 550" role="img" aria-label="Nibbler kernel for Qwen4-35B-A3B on AMD Radeon cards, experimental: Qwen4 GGUF 35B A3B in 2, 3 or 4 bits; RX 6900 XT 16 GB gfx1030, Linux; RX 6000 and newer gfx103x, gfx11xx, gfx12xx; Experimental made for one graphics card. Speeds: 300 tok/s returning a longer file, changed (268 for a short one); 144 tok/s writing new code, one request (129 with the 3-bit version); 141 tok/s thinking about a question (136 with the 3-bit version); 99 tok/s writing prose (88 with the 3-bit version); 1,419 tok/s prefill of a 3.3K prompt (1,050 at 27K, 667 at 112K); 138 tok/s over all writing tests (llama-server: 119). Qwen4-35B-A3B: 225K context, 2 bits (on a card with 16 GB); 126K context, 3 bits (on a card with 16 GB)">
+<rect width="1120" height="550" rx="14" fill="#111111"/>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<rect x="24.5" y="24.5" width="255.0" height="100.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="24.0" y="36.0" width="3" height="77.0" fill="#9c9c9c"/>
+<text x="44.0" y="70.0" font-size="30" font-weight="600" fill="#efefef">Qwen4<tspan font-size="18" font-weight="400" fill="#9c9c9c" dx="7">GGUF</tspan></text>
+<text x="44.0" y="95.0" font-size="14" fill="#efefef">35B A3B in 2, 3 or 4 bits</text>
+<text x="44.0" y="113.0" font-size="12" fill="#9c9c9c">computed by llama.cpp on Vulkan</text>
+<rect x="296.5" y="24.5" width="255.0" height="100.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="296.0" y="36.0" width="3" height="77.0" fill="#9c9c9c"/>
+<text x="316.0" y="70.0" font-size="30" font-weight="600" fill="#efefef">RX 6900 XT<tspan font-size="18" font-weight="400" fill="#9c9c9c" dx="7">16 GB</tspan></text>
+<text x="316.0" y="95.0" font-size="14" fill="#efefef">gfx1030, Linux</text>
+<text x="316.0" y="113.0" font-size="12" fill="#9c9c9c">where the figures here are from</text>
+<rect x="568.5" y="24.5" width="255.0" height="100.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="568.0" y="36.0" width="3" height="77.0" fill="#9c9c9c"/>
+<text x="588.0" y="70.0" font-size="30" font-weight="600" fill="#efefef">RX 6000<tspan font-size="18" font-weight="400" fill="#9c9c9c" dx="7">and newer</tspan></text>
+<text x="588.0" y="95.0" font-size="14" fill="#efefef">gfx103x, gfx11xx, gfx12xx</text>
+<text x="588.0" y="113.0" font-size="12" fill="#9c9c9c">it starts there, not measured</text>
+<rect x="840.5" y="24.5" width="255.0" height="100.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="840.0" y="36.0" width="3" height="77.0" fill="#9c9c9c"/>
+<text x="860.0" y="70.0" font-size="30" font-weight="600" fill="#efefef">Experimental</text>
+<text x="860.0" y="95.0" font-size="14" fill="#efefef">made for one graphics card</text>
+<text x="860.0" y="113.0" font-size="12" fill="#9c9c9c">expect rough edges elsewhere</text>
+<rect x="24.5" y="141.5" width="345.7" height="125.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="24.0" y="153.0" width="3" height="102.0" fill="#338ced"/>
+<text x="46.0" y="201.0" font-size="44" font-weight="600" fill="#efefef">300<tspan font-size="18" font-weight="400" fill="#9c9c9c" dx="8">tok/s</tspan></text>
+<text x="46.0" y="231.0" font-size="15" fill="#efefef">returning a longer file, changed</text>
+<text x="46.0" y="254.0" font-size="13" fill="#9c9c9c">268 for a short one</text>
+<rect x="387.2" y="141.5" width="345.7" height="125.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="386.7" y="153.0" width="3" height="102.0" fill="#338ced"/>
+<text x="408.7" y="201.0" font-size="44" font-weight="600" fill="#efefef">144<tspan font-size="18" font-weight="400" fill="#9c9c9c" dx="8">tok/s</tspan></text>
+<text x="408.7" y="231.0" font-size="15" fill="#efefef">writing new code, one request</text>
+<text x="408.7" y="254.0" font-size="13" fill="#9c9c9c">129 with the 3-bit version</text>
+<rect x="749.8" y="141.5" width="345.7" height="125.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="749.3" y="153.0" width="3" height="102.0" fill="#338ced"/>
+<text x="771.3" y="201.0" font-size="44" font-weight="600" fill="#efefef">141<tspan font-size="18" font-weight="400" fill="#9c9c9c" dx="8">tok/s</tspan></text>
+<text x="771.3" y="231.0" font-size="15" fill="#efefef">thinking about a question</text>
+<text x="771.3" y="254.0" font-size="13" fill="#9c9c9c">136 with the 3-bit version</text>
+<rect x="24.5" y="283.5" width="345.7" height="125.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="24.0" y="295.0" width="3" height="102.0" fill="#338ced"/>
+<text x="46.0" y="343.0" font-size="44" font-weight="600" fill="#efefef">99<tspan font-size="18" font-weight="400" fill="#9c9c9c" dx="8">tok/s</tspan></text>
+<text x="46.0" y="373.0" font-size="15" fill="#efefef">writing prose</text>
+<text x="46.0" y="396.0" font-size="13" fill="#9c9c9c">88 with the 3-bit version</text>
+<rect x="387.2" y="283.5" width="345.7" height="125.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="386.7" y="295.0" width="3" height="102.0" fill="#e76624"/>
+<text x="408.7" y="343.0" font-size="44" font-weight="600" fill="#efefef">1,419<tspan font-size="18" font-weight="400" fill="#9c9c9c" dx="8">tok/s</tspan></text>
+<text x="408.7" y="373.0" font-size="15" fill="#efefef">prefill of a 3.3K prompt</text>
+<text x="408.7" y="396.0" font-size="13" fill="#9c9c9c">1,050 at 27K, 667 at 112K</text>
+<rect x="749.8" y="283.5" width="345.7" height="125.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="749.3" y="295.0" width="3" height="102.0" fill="#338ced"/>
+<text x="771.3" y="343.0" font-size="44" font-weight="600" fill="#efefef">138<tspan font-size="18" font-weight="400" fill="#9c9c9c" dx="8">tok/s</tspan></text>
+<text x="771.3" y="373.0" font-size="15" fill="#efefef">over all writing tests</text>
+<text x="771.3" y="396.0" font-size="13" fill="#9c9c9c">llama-server: 119</text>
+<rect x="24.5" y="425.5" width="671.0" height="100.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="24.0" y="437.0" width="3" height="77.0" fill="#e5b43c"/>
+<text x="46" y="463" font-size="13" font-weight="600" letter-spacing="1.5" fill="#e5b43c">THE MODEL IT RUNS</text>
+<text x="46" y="492" font-size="24" font-weight="600" fill="#efefef">Qwen4-35B-A3B</text>
+<text x="46" y="515" font-size="13" fill="#9c9c9c">Apache 2.0 license · speeds of the 2-bit version (IQ2_XS)</text>
+<rect x="712.5" y="425.5" width="183.0" height="100.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="712.0" y="437.0" width="3" height="77.0" fill="#9c9c9c"/>
+<text x="732" y="473" font-size="34" font-weight="600" fill="#efefef">225K</text>
+<text x="732" y="497" font-size="14" fill="#efefef">context, 2 bits</text>
+<text x="732" y="515" font-size="12" fill="#9c9c9c">on a card with 16 GB</text>
+<rect x="912.5" y="425.5" width="183.0" height="100.0" rx="8" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<rect x="912.0" y="437.0" width="3" height="77.0" fill="#9c9c9c"/>
+<text x="932" y="473" font-size="34" font-weight="600" fill="#efefef">126K</text>
+<text x="932" y="497" font-size="14" fill="#efefef">context, 3 bits</text>
+<text x="932" y="515" font-size="12" fill="#9c9c9c">on a card with 16 GB</text>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "kernel": "qwen4_amd",
+  "title": "Qwen4-35B-A3B for Radeon cards (experimental)",
+  "about": "Experimental. A model for conversation, code and tools that reads pictures. A version in 3 bits for graphics cards with 16 GB.",
+  "license": {
+    "name": "Apache License 2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "gpus": [
+    "amd:gfx1030"
+  ],
+  "platforms": [
+    "linux-x64"
+  ],
+  "memory": {
+    "gpu_gib": 15,
+    "ram_gib": 16
+  },
+  "options": {},
+  "parts": [
+    {
+      "name": "model",
+      "title": "The model",
+      "about": "ISTA-DASLab's GSQ-RCO version in 3.25 bits, and the table of word sequences all versions share.",
+      "folder": "qwen4-gsq-iq3-xxs",
+      "required": true,
+      "option": "",
+      "file": "",
+      "files": [
+        {"name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf", "size": 15537914144, "sha256": "6c9edd5ee7913f23bb57160408b0f9c7acf9d92354b84dcaba7bdbc0a0e5b033", "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF", "commit": "5b8788d17dd22efd7ba0b78c05ac2d02ce35a121", "path": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"},
+        {"name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf", "size": 11520258240, "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4", "repo": "unsloth/Qwen4-35B-A3B-GGUF", "commit": "b068eeccbecff93347583944ec4d42bca763b8ce", "path": "UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf"}
+      ]
+    },
+    {
+      "name": "pictures",
+      "title": "The picture encoder",
+      "about": "For questions about pictures and screenshots.",
+      "folder": "qwen4-pictures",
+      "required": false,
+      "recommended": true,
+      "option": "picturesFile",
+      "file": "mmproj-F16.gguf",
+      "files": [
+        {"name": "mmproj-F16.gguf", "size": 899283200, "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6", "repo": "unsloth/Qwen4-35B-A3B-GGUF", "commit": "b068eeccbecff93347583944ec4d42bca763b8ce", "path": "mmproj-F16.gguf"}
+      ]
+    }
+  ]
+}
